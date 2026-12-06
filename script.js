@@ -20,77 +20,65 @@ const fullscreenButton = document.getElementById('fullscreen-button');
 const exitFullscreenButton = document.getElementById('exit-fullscreen-button');
 
 function toggleFullScreen() {
-    if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen().then(() => {
-            fullscreenButton.style.display = 'none';
-            exitFullscreenButton.style.display = 'block';
-        });
-    } else {
-        document.exitFullscreen().then(() => {
-            fullscreenButton.style.display = 'block';
-            exitFullscreenButton.style.display = 'none';
-        });
-    }
+    const action = document.fullscreenElement
+        ? document.exitFullscreen()
+        : document.documentElement.requestFullscreen();
+    action.catch(error => console.error('Fullscreen failed:', error));
 }
 
 fullscreenButton.addEventListener('click', toggleFullScreen);
 exitFullscreenButton.addEventListener('click', toggleFullScreen);
 
 document.addEventListener('fullscreenchange', () => {
-    if (!document.fullscreenElement) {
-        fullscreenButton.style.display = 'block';
-        exitFullscreenButton.style.display = 'none';
-    }
+    const isFullscreen = Boolean(document.fullscreenElement);
+    fullscreenButton.style.display = isFullscreen ? 'none' : 'block';
+    exitFullscreenButton.style.display = isFullscreen ? 'block' : 'none';
 });
 
+const clockEl = document.getElementById('clock');
+const dayDateEl = document.getElementById('day-date');
+const DAYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+const pad = n => String(n).padStart(2, '0');
+
 function updateTime() {
-    fetch('https://worldtimeapi.org/api/ip')
-        .then(response => response.json())
-        .then(data => {
-            const serverTime = new Date(data.datetime);
-            const now = new Date();
-            const deltaTime = now - serverTime;
-            const correctedTime = new Date(now - deltaTime);
-            const hours = String(correctedTime.getHours()).padStart(2, '0');
-            const minutes = String(correctedTime.getMinutes()).padStart(2, '0');
-            const seconds = String(correctedTime.getSeconds()).padStart(2, '0');
-            const day = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'][correctedTime.getDay()];
-            const date = String(correctedTime.getDate()).padStart(2, '0');
-            const month = String(correctedTime.getMonth() + 1).padStart(2, '0');
-            document.getElementById('clock').textContent = `${hours}:${minutes}:${seconds}`;
-            document.getElementById('day-date').textContent = `${day} ${date}/${month}`;
-        })
-        .catch(error => {
-            console.error('Error fetching time:', error);
-        });
+    const now = new Date();
+    clockEl.textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+    dayDateEl.textContent = `${DAYS[now.getDay()]} ${pad(now.getDate())}/${pad(now.getMonth() + 1)}`;
+    setTimeout(updateTime, 1000 - now.getMilliseconds());
 }
 
+const WEATHER_API_KEY = '08c7a7fa838732dbc0e72b99cfbcbe8e'; // rotate this key, it is public in the repo history
+const WEATHER_REFRESH_MS = 10 * 60 * 1000;
+const temperatureEl = document.getElementById('temperature');
+
 function updateTemperature(latitude, longitude) {
-    fetch(`https://api.openweathermap.org/data/2.5/weather?lat=${latitude}&lon=${longitude}&appid=08c7a7fa838732dbc0e72b99cfbcbe8e&units=metric`)
-        .then(response => response.json())
+    fetch(`https://api.openweathermap.org/data/2.5/weather?lat=${latitude}&lon=${longitude}&appid=${WEATHER_API_KEY}&units=metric`)
+        .then(response => {
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            return response.json();
+        })
         .then(data => {
-            const temperature = data.main.temp;
-            document.getElementById('temperature').textContent = `Temperature: ${temperature}°C`;
+            temperatureEl.textContent = `Temperature: ${Math.round(data.main.temp)}°C`;
         })
         .catch(error => {
             console.error('Error fetching temperature:', error);
-            document.getElementById('temperature').textContent = 'Unable to fetch temperature';
+            temperatureEl.textContent = 'Unable to fetch temperature';
         });
 }
 
 function getLocation() {
-    if (navigator.geolocation) {
-        navigator.geolocation.getCurrentPosition(position => {
-            const latitude = position.coords.latitude;
-            const longitude = position.coords.longitude;
-            updateTemperature(latitude, longitude);
-        }, error => {
-            console.error('Error getting location:', error);
-        });
-    } else {
-        console.error('Geolocation is not supported by this browser.');
+    if (!navigator.geolocation) {
+        temperatureEl.textContent = 'Location not supported';
+        return;
     }
+    navigator.geolocation.getCurrentPosition(({ coords }) => {
+        updateTemperature(coords.latitude, coords.longitude);
+        setInterval(() => updateTemperature(coords.latitude, coords.longitude), WEATHER_REFRESH_MS);
+    }, error => {
+        console.error('Error getting location:', error);
+        temperatureEl.textContent = 'Location permission needed';
+    });
 }
 
-setInterval(updateTime, 1000);
+updateTime();
 getLocation();
