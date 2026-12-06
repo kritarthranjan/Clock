@@ -65,6 +65,19 @@ document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible' && document.fullscreenElement) setWakeLock(true);
 });
 
+const IDLE_MS = 2000;
+let idleTimer;
+
+function showControls() {
+    body.classList.remove('idle');
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => body.classList.add('idle'), IDLE_MS);
+}
+
+['mousemove', 'mousedown', 'touchstart', 'keydown'].forEach(type =>
+    document.addEventListener(type, showControls, { passive: true })
+);
+
 const clockEl = document.getElementById('clock');
 const dayDateEl = document.getElementById('day-date');
 const DAYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
@@ -109,5 +122,6 @@ function getLocation() {
     });
 }
 
+showControls();
 updateTime();
 getLocation();
