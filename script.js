@@ -1,19 +1,28 @@
 const themeToggleButton = document.getElementById('theme-toggle');
 const body = document.body;
-let isDarkMode = false;
+const THEME_KEY = 'clock-theme';
 
-body.classList.add('light-mode');
+function applyTheme(theme) {
+    body.classList.toggle('dark-mode', theme === 'dark');
+    body.classList.toggle('light-mode', theme !== 'dark');
+}
+
+function getSavedTheme() {
+    try {
+        return localStorage.getItem(THEME_KEY);
+    } catch {
+        return null;
+    }
+}
+
+applyTheme(getSavedTheme() || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
 
 themeToggleButton.addEventListener('click', () => {
-    if (isDarkMode) {
-        body.classList.remove('dark-mode');
-        body.classList.add('light-mode');
-    } else {
-        body.classList.remove('light-mode');
-        body.classList.add('dark-mode');
-    }
-
-    isDarkMode = !isDarkMode;
+    const next = body.classList.contains('dark-mode') ? 'light' : 'dark';
+    applyTheme(next);
+    try {
+        localStorage.setItem(THEME_KEY, next);
+    } catch {}
 });
 
 const fullscreenButton = document.getElementById('fullscreen-button');
@@ -29,10 +38,31 @@ function toggleFullScreen() {
 fullscreenButton.addEventListener('click', toggleFullScreen);
 exitFullscreenButton.addEventListener('click', toggleFullScreen);
 
+let wakeLock = null;
+
+async function setWakeLock(enabled) {
+    try {
+        if (enabled && !wakeLock && 'wakeLock' in navigator) {
+            wakeLock = await navigator.wakeLock.request('screen');
+            wakeLock.addEventListener('release', () => { wakeLock = null; });
+        } else if (!enabled && wakeLock) {
+            await wakeLock.release();
+        }
+    } catch (error) {
+        console.error('Wake lock failed:', error);
+    }
+}
+
 document.addEventListener('fullscreenchange', () => {
     const isFullscreen = Boolean(document.fullscreenElement);
     fullscreenButton.style.display = isFullscreen ? 'none' : 'block';
     exitFullscreenButton.style.display = isFullscreen ? 'block' : 'none';
+    setWakeLock(isFullscreen);
+});
+
+// the browser drops the lock when the tab is hidden; take it back on return
+document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && document.fullscreenElement) setWakeLock(true);
 });
 
 const clockEl = document.getElementById('clock');
@@ -47,18 +77,17 @@ function updateTime() {
     setTimeout(updateTime, 1000 - now.getMilliseconds());
 }
 
-const WEATHER_API_KEY = '08c7a7fa838732dbc0e72b99cfbcbe8e'; // rotate this key, it is public in the repo history
 const WEATHER_REFRESH_MS = 10 * 60 * 1000;
 const temperatureEl = document.getElementById('temperature');
 
 function updateTemperature(latitude, longitude) {
-    fetch(`https://api.openweathermap.org/data/2.5/weather?lat=${latitude}&lon=${longitude}&appid=${WEATHER_API_KEY}&units=metric`)
+    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m`)
         .then(response => {
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
             return response.json();
         })
         .then(data => {
-            temperatureEl.textContent = `Temperature: ${Math.round(data.main.temp)}°C`;
+            temperatureEl.textContent = `Temperature: ${Math.round(data.current.temperature_2m)}°C`;
         })
         .catch(error => {
             console.error('Error fetching temperature:', error);
