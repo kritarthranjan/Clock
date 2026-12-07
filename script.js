@@ -80,12 +80,20 @@ function showControls() {
 
 const clockEl = document.getElementById('clock');
 const dayDateEl = document.getElementById('day-date');
+const hoursEl = document.getElementById('hours');
+const minutesEl = document.getElementById('minutes');
+const secondsEl = document.getElementById('seconds');
 const DAYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
 const pad = n => String(n).padStart(2, '0');
 
 function updateTime() {
     const now = new Date();
-    clockEl.textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+    hoursEl.textContent = pad(now.getHours());
+    minutesEl.textContent = pad(now.getMinutes());
+    secondsEl.textContent = pad(now.getSeconds());
+    clockEl.setAttribute('aria-label', `Current local time ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`);
+    secondsEl.classList.remove('tick');
+    requestAnimationFrame(() => secondsEl.classList.add('tick'));
     dayDateEl.textContent = `${DAYS[now.getDay()]} ${pad(now.getDate())}/${pad(now.getMonth() + 1)}`;
     setTimeout(updateTime, 1000 - now.getMilliseconds());
 }
@@ -100,7 +108,7 @@ function updateTemperature(latitude, longitude) {
             return response.json();
         })
         .then(data => {
-            temperatureEl.textContent = `Temperature: ${Math.round(data.current.temperature_2m)}°C`;
+            temperatureEl.textContent = `${Math.round(data.current.temperature_2m)}°C`;
         })
         .catch(error => {
             console.error('Error fetching temperature:', error);
@@ -108,18 +116,40 @@ function updateTemperature(latitude, longitude) {
         });
 }
 
-function getLocation() {
-    if (!navigator.geolocation) {
-        temperatureEl.textContent = 'Location not supported';
-        return;
-    }
+function requestLocation() {
+    temperatureEl.textContent = 'Requesting location…';
     navigator.geolocation.getCurrentPosition(({ coords }) => {
         updateTemperature(coords.latitude, coords.longitude);
         setInterval(() => updateTemperature(coords.latitude, coords.longitude), WEATHER_REFRESH_MS);
     }, error => {
         console.error('Error getting location:', error);
-        temperatureEl.textContent = 'Location permission needed';
-    });
+        temperatureEl.textContent = error.code === error.PERMISSION_DENIED
+            ? 'Location blocked · allow in site settings'
+            : 'Could not get location · refresh to retry';
+    }, { enableHighAccuracy: false, maximumAge: 300000, timeout: 15000 });
+}
+
+async function getLocation() {
+    if (!navigator.geolocation) {
+        temperatureEl.textContent = 'Location unavailable in this browser';
+        return;
+    }
+
+    try {
+        const permission = await navigator.permissions.query({ name: 'geolocation' });
+        if (permission.state === 'denied') {
+            temperatureEl.textContent = 'Location blocked · allow in site settings';
+            permission.addEventListener('change', () => {
+                if (permission.state === 'granted' || permission.state === 'prompt') requestLocation();
+                else temperatureEl.textContent = 'Location blocked · allow in site settings';
+            });
+            return;
+        }
+    } catch {
+        // Browsers without the Permissions API can still request geolocation directly.
+    }
+
+    requestLocation();
 }
 
 showControls();

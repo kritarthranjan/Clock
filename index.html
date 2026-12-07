@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#101512">
     <meta name="description" content="A beautifully simple clock, date, and local weather.">
     <title>Time — A Considered Clock</title>
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=4">
 </head>
 
 <body>
@@ -25,7 +25,9 @@
 
             <div class="clock-container">
                 <p class="eyebrow">A moment, well spent</p>
-                <time id="clock" aria-label="Current local time" aria-live="off"></time>
+                <time id="clock" aria-label="Current local time" aria-live="off">
+                    <span id="hours">00</span><span class="time-separator">:</span><span id="minutes">00</span><span class="seconds-separator">:</span><span id="seconds" class="seconds">00</span>
+                </time>
                 <div class="date-line">
                     <span class="date-rule"></span>
                     <time id="day-date" aria-label="Today's date"></time>
@@ -42,8 +44,8 @@
                         </svg>
                     </span>
                     <div class="weather-copy">
-                        <span class="footer-label">LOCAL WEATHER</span>
-                        <span id="temperature" aria-live="polite">Checking nearby…</span>
+                        <span class="footer-label">NEAR YOU · CELSIUS</span>
+                        <span id="temperature" aria-live="polite">Checking location…</span>
                     </div>
                 </div>
                 <div class="footer-controls">
@@ -65,7 +67,7 @@
         <p class="signature">MADE FOR THE PRESENT MOMENT</p>
     </main>
 
-    <script src="script.js?v=3"></script>
+    <script src="script.js?v=4"></script>
 </body>
 
 </html>
