@@ -29,7 +29,7 @@ body {
     min-width: 320px;
     min-height: 100vh;
     margin: 0;
-    overflow: hidden;
+    overflow-x: hidden;
     background:
         radial-gradient(ellipse at 50% 40%, #26312980 0, transparent 53%),
         var(--page);
@@ -55,132 +55,6 @@ body.light-mode {
         var(--page);
 }
 
-.container {
-    position: relative;
-    display: grid;
-    min-height: 100svh;
-    place-items: center;
-    padding: 48px 24px 70px;
-    overflow: hidden;
-    isolation: isolate;
-}
-
-.ambient {
-    position: absolute;
-    z-index: -1;
-    top: 50%;
-    left: 50%;
-    width: 360px;
-    height: 360px;
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    pointer-events: none;
-}
-
-.ambient-one {
-    transform: translate(-50%, -50%) scale(1.34);
-}
-
-.ambient-two {
-    transform: translate(-50%, -50%) scale(1.68);
-    opacity: .48;
-}
-
-.clock-card {
-    width: min(100%, 900px);
-    min-height: 470px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 27px 32px 24px;
-    overflow: hidden;
-    border: 1px solid var(--line);
-    border-radius: 22px;
-    background: linear-gradient(145deg, var(--surface-raised), var(--surface) 44%);
-    box-shadow: 0 34px 100px var(--shadow), inset 0 1px #ffffff08;
-}
-
-.card-header,
-.card-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-}
-
-.wordmark {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    color: var(--text);
-    font-size: 15px;
-    font-weight: 650;
-    letter-spacing: -.045em;
-    text-decoration: none;
-}
-
-.wordmark-light {
-    color: var(--muted);
-    font-weight: 400;
-}
-
-.wordmark-icon {
-    position: relative;
-    width: 27px;
-    height: 27px;
-    border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
-    border-radius: 50%;
-}
-
-.wordmark-icon:before,
-.wordmark-icon:after,
-.wordmark-icon span {
-    position: absolute;
-    display: block;
-    content: "";
-    background: var(--accent);
-}
-
-.wordmark-icon:before {
-    width: 1px;
-    height: 8px;
-    left: 12px;
-    top: 5px;
-}
-
-.wordmark-icon:after {
-    width: 6px;
-    height: 1px;
-    left: 12px;
-    top: 12px;
-    transform: rotate(38deg);
-    transform-origin: left center;
-}
-
-.wordmark-icon span {
-    width: 3px;
-    height: 3px;
-    left: 11px;
-    top: 11px;
-    border-radius: 50%;
-}
-
-.live-label,
-.eyebrow,
-.footer-label,
-.signature {
-    font-size: 10px;
-    font-weight: 650;
-    letter-spacing: .16em;
-}
-
-.live-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    color: var(--muted);
-}
-
 .live-dot {
     width: 6px;
     height: 6px;
@@ -189,252 +63,13 @@ body.light-mode {
     box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 70%, transparent);
 }
 
-.clock-container {
-    display: flex;
-    flex: 1;
-    min-width: 0;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 24px 0 32px;
-}
-
-.eyebrow {
-    margin: 0 0 18px;
-    color: var(--muted);
-    font-size: 11px;
-    font-weight: 450;
-    letter-spacing: .2em;
-}
-
-#clock {
-    display: flex;
-    align-items: baseline;
-    gap: .005em;
-    max-width: 100%;
-    color: var(--text);
-    font-size: clamp(72px, 15vw, 154px);
-    font-variant-numeric: tabular-nums;
-    font-weight: 350;
-    letter-spacing: -.095em;
-    line-height: 1;
-    white-space: nowrap;
-    text-shadow: 0 5px 35px var(--shadow);
-}
-
-.time-separator,
-.seconds-separator {
-    color: var(--subtle);
-    font-weight: 250;
-}
-
-.seconds-separator {
-    margin-left: .025em;
-    font-size: .68em;
-}
-
-.seconds {
-    display: inline-block;
-    min-width: .66em;
-    margin-left: .015em;
-    color: var(--accent);
-    font-size: .48em;
-    font-weight: 500;
-    letter-spacing: -.06em;
-    text-align: center;
-    vertical-align: .2em;
-    text-shadow: 0 0 24px var(--accent-glow);
-}
-
-.seconds.tick {
-    animation: second-tick .28s cubic-bezier(.2, .75, .25, 1);
-}
-
-@keyframes second-tick {
-    from { opacity: .35; transform: translateY(-.16em); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-.date-line {
-    display: flex;
-    width: min(100%, 350px);
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-    margin-top: 26px;
-}
-
-#day-date {
-    color: var(--accent);
-    font-size: 12px;
-    font-weight: 550;
-    letter-spacing: .21em;
-    white-space: nowrap;
-}
-
-.date-rule {
-    width: 34px;
-    height: 1px;
-    background: var(--line);
-}
-
-.card-footer {
-    min-height: 57px;
-    padding-top: 17px;
-    border-top: 1px solid var(--line);
-}
-
-.weather {
-    display: flex;
-    min-width: 0;
-    align-items: center;
-    gap: 12px;
-}
-
-.weather-icon {
-    display: grid;
-    width: 35px;
-    height: 35px;
-    flex: 0 0 auto;
-    place-items: center;
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    color: var(--accent);
-}
-
-.weather-icon svg {
-    width: 15px;
-    height: 15px;
-}
-
-.weather-copy {
-    display: grid;
-    gap: 3px;
-}
-
-.footer-label {
-    color: var(--subtle);
-    font-size: 9px;
-}
-
-#temperature {
-    color: var(--text);
-    font-size: 17px;
-    font-variant-numeric: tabular-nums;
-    font-weight: 550;
-    letter-spacing: -.03em;
-}
-
-.footer-controls {
-    display: flex;
-    gap: 8px;
-}
-
-.control-button {
-    display: grid;
-    width: 36px;
-    height: 36px;
-    place-items: center;
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    background: transparent;
-    color: var(--muted);
-    cursor: pointer;
-    transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease;
-}
-
-body.idle .control-button {
-    opacity: 0;
-    pointer-events: none;
-}
-
-.control-button svg {
-    width: 16px;
-    height: 16px;
-}
-
-.control-button:hover {
-    transform: translateY(-2px);
-    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
-    background: var(--accent-glow);
-    color: var(--accent);
-}
-
-.control-button:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-}
-
-.signature {
-    position: absolute;
-    bottom: 25px;
-    margin: 0;
-    color: var(--subtle);
-    font-size: 8px;
-    letter-spacing: .22em;
-}
-
-@media (max-width: 600px) {
-    .container {
-        padding: 24px 16px 58px;
-    }
-
-    .clock-card {
-        min-height: 400px;
-        padding: 22px 20px 19px;
-        border-radius: 18px;
-    }
-
-    .live-label {
-        font-size: 8px;
-        letter-spacing: .12em;
-    }
-
-    .clock-container {
-        padding: 26px 0 30px;
-    }
-
-    #clock {
-        font-size: clamp(64px, 16vw, 96px);
-        letter-spacing: -.09em;
-    }
-
-    .date-line {
-        gap: 10px;
-        margin-top: 21px;
-    }
-
-    #day-date {
-        font-size: 10px;
-        letter-spacing: .15em;
-    }
-}
-
-@media (max-width: 360px) {
-    .clock-card {
-        padding-inline: 16px;
-    }
-
-    .live-label {
-        gap: 6px;
-        font-size: 7px;
-    }
-
-    #clock {
-        font-size: 15vw;
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
     *,
     *:before,
     *:after {
+        animation-duration: .01ms !important;
         scroll-behavior: auto !important;
         transition-duration: .01ms !important;
-    }
-
-    .seconds.tick {
-        animation: none;
     }
 }
 
@@ -457,7 +92,7 @@ body.idle .control-button {
     position: relative;
     z-index: 1;
     display: flex;
-    width: min(1120px, calc(100% - 64px));
+    width: min(1320px, calc(100% - 96px));
     min-height: 100svh;
     flex-direction: column;
     margin: 0 auto;
@@ -614,15 +249,19 @@ body.idle .control-button {
     to { opacity: 1; transform: translateY(0); }
 }
 
+#clock-panel:not([hidden]) { display: flex; flex-direction: column; }
+
 .clock-layout {
     display: grid;
-    min-height: 455px;
-    grid-template-columns: minmax(0, 1fr) 270px;
+    flex: 1;
+    min-height: 420px;
+    grid-template-columns: minmax(0, 1fr) clamp(300px, 27vw, 400px);
     align-items: center;
-    gap: 38px;
+    gap: clamp(32px, 4vw, 64px);
 }
 
 .clock-main { min-width: 0; }
+.clock-main > .panel-kicker { font-size: 11px; }
 
 .panel-kicker {
     display: flex;
@@ -643,20 +282,20 @@ body.idle .control-button {
 
 .clock-tools {
     display: flex;
-    gap: 7px;
-    margin-top: 37px;
+    gap: 8px;
+    margin-top: clamp(28px, 4vh, 44px);
 }
 
 .text-toggle {
-    min-width: 47px;
-    padding: 6px 9px;
+    min-width: 56px;
+    padding: 9px 13px;
     border: 1px solid var(--line);
-    border-radius: 5px;
+    border-radius: 6px;
     background: transparent;
     color: var(--muted);
     cursor: pointer;
     font: inherit;
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 650;
     letter-spacing: .1em;
     transition: .2s ease;
@@ -672,9 +311,9 @@ body.idle .control-button {
     font-family: var(--font-time);
     display: flex;
     align-items: baseline;
-    margin: 18px 0 0 -7px;
+    margin: clamp(14px, 2.5vh, 28px) 0 0 -.05em;
     color: var(--text);
-    font-size: clamp(72px, 10.1vw, 126px);
+    font-size: clamp(76px, 13vw, 200px);
     font-variant-numeric: tabular-nums;
     font-weight: 300;
     letter-spacing: -.045em;
@@ -703,9 +342,9 @@ body.idle .control-button {
 
 .meridiem {
     align-self: center;
-    margin: 0 0 0 11px;
+    margin: 0 0 0 14px;
     color: var(--muted);
-    font-size: 12px;
+    font-size: clamp(12px, 1.3vw, 18px);
     font-weight: 550;
     letter-spacing: .1em;
 }
@@ -713,16 +352,16 @@ body.idle .control-button {
 .date-row {
     display: flex;
     align-items: center;
-    gap: 13px;
-    margin-top: 25px;
+    gap: 16px;
+    margin-top: clamp(22px, 3.5vh, 38px);
     color: var(--accent);
-    font-size: 10px;
+    font-size: clamp(11px, 1vw, 15px);
     font-weight: 550;
     letter-spacing: .14em;
 }
 
 .date-rule {
-    width: 22px;
+    width: 32px;
     height: 1px;
     background: var(--line);
 }
@@ -731,18 +370,20 @@ body.idle .control-button {
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-top: 32px;
+    margin-top: clamp(24px, 4vh, 40px);
     color: var(--subtle);
-    font-size: 11px;
+    font-size: clamp(12px, .9vw, 14px);
 }
 
-.timezone-symbol { color: var(--accent); font-size: 15px; }
+.timezone-symbol { color: var(--accent); font-size: 17px; }
 
 .weather-card {
-    min-height: 280px;
-    padding: 20px;
+    min-height: clamp(300px, 40svh, 400px);
+    display: flex;
+    flex-direction: column;
+    padding: clamp(22px, 2vw, 30px);
     border: 1px solid var(--line);
-    border-radius: 12px;
+    border-radius: 16px;
     background: linear-gradient(150deg, var(--surface-raised), var(--surface));
     box-shadow: 0 18px 48px var(--shadow);
 }
@@ -762,37 +403,41 @@ body.idle .control-button {
 }
 
 .unit-button {
-    width: 27px;
-    height: 23px;
+    width: 34px;
+    height: 28px;
     border: 0;
     border-radius: 15px;
     background: transparent;
     color: var(--muted);
     cursor: pointer;
     font: inherit;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .unit-button.active { background: var(--accent-glow); color: var(--accent); }
 
 .weather-content {
     display: grid;
+    flex: 1;
+    align-content: center;
     justify-items: center;
-    padding: 17px 0 12px;
+    padding: 20px 0 16px;
     text-align: center;
 }
 
 .weather-icon {
     display: grid;
-    width: 54px;
-    height: 54px;
+    width: 76px;
+    height: 76px;
     place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 50%;
     color: var(--accent);
 }
 
 .weather-icon svg {
-    width: 44px;
-    height: 44px;
+    width: 62px;
+    height: 62px;
     fill: none;
     stroke: currentColor;
     stroke-linecap: round;
@@ -801,41 +446,42 @@ body.idle .control-button {
 }
 
 .weather-city {
-    margin: 5px 0 0;
+    margin: 8px 0 0;
     color: var(--text);
-    font-size: 14px;
+    font-size: 19px;
     font-weight: 550;
 }
 
 .weather-condition {
-    min-height: 16px;
-    margin: 4px 0 0;
+    min-height: 18px;
+    margin: 6px 0 0;
     color: var(--muted);
-    font-size: 10px;
+    font-size: 13px;
 }
 
 .temperature-line {
     display: flex;
     align-items: flex-start;
-    margin-top: 10px;
+    margin-top: 14px;
     color: var(--text);
-    font-size: 46px;
+    font-family: var(--font-time);
+    font-size: clamp(54px, 4.6vw, 72px);
     font-weight: 300;
-    letter-spacing: -.07em;
+    letter-spacing: -.045em;
     line-height: 1;
 }
 
 #temperature-unit {
-    margin: 5px 0 0 4px;
+    margin: 7px 0 0 5px;
     color: var(--muted);
-    font-size: 15px;
+    font-size: 20px;
     letter-spacing: 0;
 }
 
 .feels-like {
-    margin: 8px 0 0;
+    margin: 10px 0 0;
     color: var(--muted);
-    font-size: 10px;
+    font-size: 13px;
 }
 
 .location-button {
@@ -844,18 +490,18 @@ body.idle .control-button {
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding: 11px 0 0;
+    padding: 15px 0 0;
     border: 0;
     border-top: 1px solid var(--line);
     background: transparent;
     color: var(--accent);
     cursor: pointer;
     font: inherit;
-    font-size: 10px;
+    font-size: 12px;
     text-align: left;
 }
 
-.location-button svg { width: 14px; height: 14px; }
+.location-button svg { width: 16px; height: 16px; }
 .location-button span:nth-child(2) { flex: 1; }
 .location-button:hover { color: var(--text); }
 
@@ -1143,52 +789,63 @@ kbd {
 .shortcut-list { display: grid; }
 .shortcut-list > div { display: flex; align-items: center; justify-content: space-between; padding: 11px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
 
-@media (max-width: 760px) {
-    .app-shell { width: min(100% - 36px, 600px); }
-    .topbar { min-height: 72px; }
-    .local-zone { max-width: 45%; font-size: 8px; gap: 6px; }
-    .clock-layout { grid-template-columns: 1fr; gap: 30px; padding: 12px 0 0; }
+@media (max-width: 900px) {
+    .app-shell { width: min(100% - 48px, 720px); }
+    .clock-layout { grid-template-columns: 1fr; gap: 36px; min-height: 0; padding: 8px 0 0; }
     .clock-main { text-align: center; }
     .clock-main > .panel-kicker,
     .clock-tools,
     .date-row,
     .timezone-note { justify-content: center; }
-    .clock-tools { margin-top: 24px; }
-    .clock-display { justify-content: center; margin-left: 0; font-size: clamp(64px, 15vw, 105px); }
-    .weather-card { width: min(100%, 380px); min-height: 0; margin: 0 auto; }
-    .weather-content { padding: 12px 0; }
-    .panel { padding: 36px 0 32px; }
+    .clock-display { justify-content: center; margin-left: 0; font-size: clamp(64px, 22vw, 172px); }
+    .weather-card { width: min(100%, 440px); min-height: 0; margin: 0 auto; }
+}
+
+@media (max-width: 760px) {
+    .app-shell { width: min(100% - 36px, 600px); }
+    .topbar { min-height: 72px; }
+    .local-zone { max-width: 52%; font-size: 9px; gap: 6px; }
+    .panel { padding: 32px 0 28px; }
     .world-list { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 480px) {
     .app-shell { width: calc(100% - 28px); }
-    .topbar { min-height: 65px; }
+    .topbar { min-height: 64px; }
     .brand { gap: 7px; font-size: 15px; }
     .brand-mark { width: 27px; height: 27px; }
-    .local-zone { max-width: 42%; font-size: 7px; letter-spacing: .07em; }
-    .top-actions { gap: 4px; }
-    .icon-button { width: 32px; height: 32px; }
+    .local-zone { max-width: 46%; font-size: 9px; letter-spacing: .08em; }
+    .zone-divider, #timezone-label { display: none; }
+    .top-actions { gap: 6px; }
+    .icon-button { width: 38px; height: 38px; }
     .tabs { justify-content: space-between; gap: 8px; }
-    .tab { gap: 5px; padding: 15px 0; font-size: 11px; }
+    .tab { gap: 5px; padding: 15px 0; font-size: 13px; }
     .tab span { display: none; }
-    .clock-layout { gap: 24px; }
-    .clock-display { font-size: clamp(54px, 15vw, 72px); letter-spacing: -.08em; }
-    .meridiem { margin-left: 6px; font-size: 9px; }
-    .date-row { gap: 8px; font-size: 8px; letter-spacing: .1em; }
-    .date-rule { width: 15px; }
-    .timezone-note { margin-top: 21px; font-size: 9px; }
-    .weather-card { padding: 17px; }
+    .clock-layout { gap: 28px; }
+    .clock-display { font-size: clamp(60px, 23vw, 112px); }
+    .meridiem { margin-left: 8px; font-size: 11px; }
+    .date-row { gap: 10px; font-size: 10px; letter-spacing: .1em; }
+    .date-rule { width: 16px; }
+    .timezone-note { margin-top: 22px; font-size: 12px; }
+    .weather-card { padding: 20px; }
+    .temperature-line { font-size: 56px; }
     .feature-heading { align-items: start; flex-direction: column; margin-bottom: 24px; }
     .feature-heading h1 { font-size: 33px; }
+    .centered-heading { align-items: center; text-align: center; }
+    .select-wrap { width: 100%; }
     .select-wrap select { width: 100%; }
-    .world-row { grid-template-columns: minmax(0, 1fr) auto auto 20px; gap: 7px; padding: 14px 11px; }
-    .world-time { font-size: 18px; }
-    .world-offset { font-size: 8px; }
-    .world-city-info h2 { font-size: 12px; }
-    .stopwatch-display { margin: 55px 0 32px; font-size: 58px; }
-    .secondary-button, .primary-button { min-width: 0; padding: 0 11px; }
+    .world-row { grid-template-columns: minmax(0, 1fr) auto auto 24px; gap: 8px; padding: 14px 12px; }
+    .world-time { font-size: 20px; }
+    .world-offset { font-size: 10px; }
+    .world-city-info h2 { font-size: 14px; }
+    .world-city-info p { font-size: 10px; }
+    .stopwatch-display { margin: 48px 0 32px; font-size: clamp(52px, 17vw, 72px); }
+    .secondary-button, .primary-button { min-width: 0; padding: 0 12px; }
     .primary-button { min-width: 135px; }
-    .app-footer { font-size: 7px; }
-    .shortcut-link { gap: 5px; font-size: 9px; }
+    .app-footer { font-size: 9px; }
+    .shortcut-link { gap: 5px; font-size: 11px; }
+}
+
+@media (hover: none) {
+    .shortcut-link { display: none; }
 }
