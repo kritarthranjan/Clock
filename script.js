@@ -91,14 +91,16 @@ secondsButton.addEventListener('click', () => {
     updateTime();
 });
 
+let clockTimer;
 function updateTime() {
+    clearTimeout(clockTimer);
     const now = new Date();
     const parts = new Intl.DateTimeFormat('en-US', {
         timeZone: timezone,
         hour: '2-digit',
         minute: '2-digit',
         second: '2-digit',
-        hour12: !use24Hour
+        hourCycle: use24Hour ? 'h23' : 'h12'
     }).formatToParts(now);
     const value = type => parts.find(part => part.type === type)?.value || '';
     hoursEl.textContent = value('hour');
@@ -107,11 +109,12 @@ function updateTime() {
     meridiemEl.textContent = value('dayPeriod');
     secondsEl.hidden = !showSeconds;
     $('.seconds-colon').hidden = !showSeconds;
-    clockEl.setAttribute('aria-label', `Current local time ${new Intl.DateTimeFormat('en-US', { timeZone: timezone, hour: 'numeric', minute: '2-digit', second: showSeconds ? '2-digit' : undefined, hour12: !use24Hour }).format(now)}`);
+    clockEl.setAttribute('aria-label', `Current local time ${new Intl.DateTimeFormat('en-US', { timeZone: timezone, hour: 'numeric', minute: '2-digit', second: showSeconds ? '2-digit' : undefined, hourCycle: use24Hour ? 'h23' : 'h12' }).format(now)}`);
     const dateParts = new Intl.DateTimeFormat('en-US', { timeZone: timezone, weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).formatToParts(now);
     const dateValue = type => dateParts.find(part => part.type === type)?.value || '';
     $('#day-date').textContent = `${dateValue('weekday').toUpperCase()}  ·  ${dateValue('month').toUpperCase()} ${dateValue('day')}, ${dateValue('year')}`;
-    setTimeout(updateTime, 1000 - now.getMilliseconds());
+    updateWorldClocks();
+    clockTimer = setTimeout(updateTime, 1000 - now.getMilliseconds());
 }
 updateFormatControls();
 updateTime();
@@ -185,7 +188,7 @@ function saveWorldZones() {
 function updateWorldClocks() {
     const now = new Date();
     $$('.world-time').forEach(el => {
-        el.textContent = new Intl.DateTimeFormat('en-US', { timeZone: el.dataset.zone, hour: '2-digit', minute: '2-digit', hour12: !use24Hour }).format(now);
+        el.textContent = new Intl.DateTimeFormat('en-US', { timeZone: el.dataset.zone, hour: '2-digit', minute: '2-digit', hourCycle: use24Hour ? 'h23' : 'h12' }).format(now);
     });
     $$('.world-offset').forEach(el => {
         el.textContent = new Intl.DateTimeFormat('en-US', { timeZone: el.dataset.offset, timeZoneName: 'shortOffset' }).formatToParts(now).find(part => part.type === 'timeZoneName')?.value || '';
@@ -345,6 +348,7 @@ focusStart.addEventListener('click', () => {
         renderFocus();
         return;
     }
+    if (focusRemaining <= 0) focusRemaining = focusDuration;
     focusDeadline = Date.now() + focusRemaining * 1000;
     setFocusRunning(true);
     focusInterval = setInterval(() => {
@@ -462,6 +466,7 @@ document.addEventListener('keydown', event => {
     else if (event.key.toLowerCase() === 'f') toggleFullscreen();
     else if (event.key.toLowerCase() === 's') toggleSeconds();
     else if (event.code === 'Space') {
+        if (event.target instanceof HTMLButtonElement) return;
         event.preventDefault();
         if ($('#focus-panel').classList.contains('active')) focusStart.click();
         else if ($('#stopwatch-panel').classList.contains('active')) stopwatchToggle.click();

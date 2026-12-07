@@ -1,3 +1,11 @@
+@font-face {
+    font-family: "Geist";
+    src: url("fonts/geist-latin-wght-normal.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
 :root {
     color-scheme: dark;
     --page: #101512;
@@ -10,6 +18,7 @@
     --accent: #c6d6a4;
     --accent-glow: #c6d6a410;
     --shadow: #00000040;
+    --font-time: "Geist", Inter, "Segoe UI", sans-serif;
 }
 
 * {
@@ -660,14 +669,15 @@ body.idle .control-button {
 }
 
 .clock-display {
+    font-family: var(--font-time);
     display: flex;
     align-items: baseline;
     margin: 18px 0 0 -7px;
     color: var(--text);
     font-size: clamp(72px, 10.1vw, 126px);
     font-variant-numeric: tabular-nums;
-    font-weight: 350;
-    letter-spacing: -.09em;
+    font-weight: 300;
+    letter-spacing: -.045em;
     line-height: 1;
     white-space: nowrap;
 }
@@ -914,11 +924,12 @@ body.idle .control-button {
 }
 
 .world-time {
+    font-family: var(--font-time);
     color: var(--text);
     font-size: 22px;
     font-variant-numeric: tabular-nums;
     font-weight: 350;
-    letter-spacing: -.05em;
+    letter-spacing: -.02em;
 }
 
 .world-offset {
@@ -973,11 +984,12 @@ body.idle .control-button {
 
 .timer-readout { display: grid; justify-items: center; gap: 9px; }
 .timer-readout #focus-time {
+    font-family: var(--font-time);
     color: var(--text);
     font-size: 48px;
     font-variant-numeric: tabular-nums;
     font-weight: 300;
-    letter-spacing: -.07em;
+    letter-spacing: -.035em;
 }
 
 .timer-readout #focus-state {
@@ -1041,6 +1053,7 @@ body.idle .control-button {
 .primary-button:hover { filter: brightness(1.08); transform: translateY(-1px); }
 
 .stopwatch-display {
+    font-family: var(--font-time);
     display: flex;
     align-items: baseline;
     justify-content: center;
@@ -1049,7 +1062,7 @@ body.idle .control-button {
     font-size: clamp(56px, 10vw, 94px);
     font-variant-numeric: tabular-nums;
     font-weight: 300;
-    letter-spacing: -.07em;
+    letter-spacing: -.035em;
 }
 
 .stopwatch-display > span:first-child { color: var(--subtle); }
@@ -1074,7 +1087,7 @@ body.idle .control-button {
     font-size: 11px;
 }
 
-.lap-row time { color: var(--text); font-variant-numeric: tabular-nums; }
+.lap-row time { color: var(--text); font-family: var(--font-time); font-variant-numeric: tabular-nums; }
 
 .app-footer {
     display: flex;
