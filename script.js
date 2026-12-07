@@ -55,8 +55,8 @@ async function setWakeLock(enabled) {
 
 document.addEventListener('fullscreenchange', () => {
     const isFullscreen = Boolean(document.fullscreenElement);
-    fullscreenButton.style.display = isFullscreen ? 'none' : 'block';
-    exitFullscreenButton.style.display = isFullscreen ? 'block' : 'none';
+    fullscreenButton.style.display = isFullscreen ? 'none' : 'grid';
+    exitFullscreenButton.style.display = isFullscreen ? 'grid' : 'none';
     setWakeLock(isFullscreen);
 });
 
